@@ -9,6 +9,8 @@ For registration the App redirects to this url:
 #+BEGIN_EXAMPLE
 https://sso.rousseau.movimento5stelle.it/auth/realms/rousseau/protocol/openid-connect/registrations?
 #+END_EXAMPLE
+** Registration Flow Video
+[[https://drive.google.com/file/d/1pceG2OB2jmal3NqT0Lt3pla-qxP1MsxA/view][Click here to Watch Video]]
 
 *** Headers
 #+BEGIN_EXAMPLE
