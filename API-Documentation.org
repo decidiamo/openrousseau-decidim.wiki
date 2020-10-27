@@ -1,0 +1,561 @@
+* API Documentation
+
+The API currently has 10 endpoints: Auth, authenticate, authenticate (submitTwoFactorCode), authenticate (twoFactorExtraAction), Token,
+Events feed, Direct Uploads, Blog Instant Article & GraphQL query.
+
+** Registration
+
+For registration the App redirects to this url:
+#+BEGIN_EXAMPLE
+https://sso.rousseau.movimento5stelle.it/auth/realms/rousseau/protocol/openid-connect/registrations?
+#+END_EXAMPLE
+
+*** Headers
+#+BEGIN_EXAMPLE
+"client_id": <string>,
+"redirect_uri": <string>,
+"response_mode": <string>,
+"response_type": <string>,
+"scope": <string>
+#+END_EXAMPLE
+*** BODY
+#+BEGIN_EXAMPLE
+// As per register screen on web
+"body" = {
+
+"name":<string>,
+"surename":<string>,
+"dateofbirth":<string>,
+"sex":<string>,
+"email":<string>,
+"password":<string>,
+"country":<string>,
+"residence_data":<string>,
+"phonenumber":<string>,
+
+},
+
+#+END_EXAMPLE
+*** Response
+#+BEGIN_EXAMPLE
+
+{
+“loginUrl”: <string>,
+“forgotPasswordUrl”: <string>,
+“errors”: [
+{
+<string>
+},
+{
+<string>
+}
+]
+}
+#+END_EXAMPLE
+
+
+** Forgot Password
+
+For Forgot Password the App redirects to this url:
+#+BEGIN_EXAMPLE
+https://sso.rousseau.movimento5stelle.it/auth/realms/rousseau/protocol/openid-connect/forgotpassword?
+#+END_EXAMPLE
+
+*** Headers
+#+BEGIN_EXAMPLE
+"client_id": <string>,
+"redirect_uri": <string>,
+"response_mode": <string>,
+"response_type": <string>,
+"scope": <string>
+#+END_EXAMPLE
+*** BODY
+#+BEGIN_EXAMPLE
+// As per Forgot screen on web
+"body" = {
+
+
+"email":<string>,
+
+},
+
+#+END_EXAMPLE
+*** Response
+#+BEGIN_EXAMPLE
+
+{
+“forgotPasswordUrl”: <string>,
+“errors”: [
+{
+<string>
+},
+{
+<string>
+}
+]
+}
+#+END_EXAMPLE
+
+
+
+
+** Auth
+| Method | Route | Description |
+|---+---+-----|
+|GET|/protocol/openid-connect/auth|Get Authentication token from keyloack server|
+
+*** Headers
+#+BEGIN_EXAMPLE
+"nonce": <string>,
+"state": <string>,
+"client_id": <string>,
+"redirect_uri": <string>,
+"response_mode": <string>,
+"response_type": <string>,
+"scope": <string>
+#+END_EXAMPLE
+
+*** Response
+#+BEGIN_EXAMPLE
+
+{
+“loginUrl”: <string>,
+“registerUrl”: <string>,
+“forgotPasswordUrl”: <string>,
+“errors”: [
+{
+<string>
+},
+{
+<string>
+}
+]
+}
+#+END_EXAMPLE
+
+** authenticate
+| Method | Route | Description |
+|---+---+-----|
+|POST|/login-actions/authenticate|Authenticate user|
+
+*** Headers
+#+BEGIN_EXAMPLE
+"session_code": <string>,
+"execution": <string>,
+"tab_id": <string>,
+"client_id": <string>
+#+END_EXAMPLE
+
+*** Response
+
+#+BEGIN_EXAMPLE
+
+{
+“loginUrl”: <string>,
+“errors”: [
+{
+<string>
+},
+{
+<string>
+}
+]
+}
+#+END_EXAMPLE
+
+** authenticate (submitTwoFactorCode)
+| Method | Route | Description |
+|---+---+-----|
+|POST|/login-actions/authenticate|Submit the sms code|
+
+*** Headers
+#+BEGIN_EXAMPLE
+"session_code": <string>,
+"execution": <string>,
+"tab_id": <string>,
+"client_id": <string>
+#+END_EXAMPLE
+
+*** BODY
+#+BEGIN_EXAMPLE
+"body" = {
+"smsCode":<string>
+},
+
+#+END_EXAMPLE
+
+*** Response
+
+#+BEGIN_EXAMPLE
+
+{
+“loginUrl”: <string>,
+“errors”: [
+{
+<string>
+},
+{
+<string>
+}
+]
+}
+#+END_EXAMPLE
+
+** authenticate (twoFactorExtraAction)
+| Method | Route | Description |
+|---+---+-----|
+|POST|/login-actions/authenticate|Extra action for two factor authentication, resend or voice call|
+
+*** Headers
+#+BEGIN_EXAMPLE
+"session_code": <string>,
+"execution": <string>,
+"tab_id": <string>,
+"client_id": <string>,
+"action": <string>,
+#+END_EXAMPLE
+*** Response
+
+#+BEGIN_EXAMPLE
+
+{
+“loginUrl”: <string>,
+“errors”: [
+{
+<string>
+},
+{
+<string>
+}
+]
+}
+#+END_EXAMPLE
+** Token
+| Method | Route | Description |
+|---+---+-----|
+|POST|/protocol/openid-connect/token|Get token|
+
+*** Headers
+#+BEGIN_EXAMPLE
+"code": <string>,
+"refresh_token": <string>,
+"client_id": <string>,
+"redirect_uri": <string>,
+"grant_type": <string>
+
+#+END_EXAMPLE
+*** Response
+
+#+BEGIN_EXAMPLE
+
+{
+"access_token": instance.accessToken,
+"expires_in": instance.expiresIn,
+"refresh_expires_in": instance.refreshExpiresIn,
+"refresh_token": instance.refreshToken,
+"token_type": instance.tokenType,
+"not-before-policy": instance.notBeforePolicy,
+"session_state": instance.sessionState,
+"scope": instance.scope,
+"error": instance.error,
+"error_description": instance.errorDescription,
+“errors”: [
+{
+<string>
+},
+{
+<string>
+}
+]
+}
+#+END_EXAMPLE
+
+
+** Events feed
+*** BASE URL
+
+#+BEGIN_EXAMPLE
+https://partecipa.ilblogdellestelle.it
+#+END_EXAMPLE
+
+
+| Method | Route | Description |
+|---+---+-----|
+|GET|/wp-json/app/events_feed|Get event feeds based on the region|
+
+*** Headers
+#+BEGIN_EXAMPLE
+"region": <String>
+
+#+END_EXAMPLE
+*** Response
+
+#+BEGIN_EXAMPLE
+
+{
+"events": [
+{
+"title": <String>,
+"subtitle": <String>,
+"campaign": <String>,
+"squareImage": <String>,
+"coverImage": <String>,
+"permalink": <String>,
+"marker": <String>,
+"newDescription": <String>,
+"legacyDescription": <String>,
+"dates": {
+"date": <String>,
+"start": <String>,
+"end": <String>,
+"timestamp": <String>,
+},
+"place": {
+"formatted_address": <String>
+}
+}
+]
+}
+#+END_EXAMPLE
+
+** Direct Uploads
+
+*** BASE URL
+
+#+BEGIN_EXAMPLE
+https://partecipa.ilblogdellestelle.it
+#+END_EXAMPLE
+
+
+| Method | Route | Description |
+|---+---+-----|
+|POST|/files/direct_uploads |Upload files on the server|
+
+*** Headers
+#+BEGIN_EXAMPLE
+"blob": {
+"byteSize": <String>,
+"checksum": <String>,
+"filename": <String>,
+"contentType": <String>
+}
+
+#+END_EXAMPLE
+*** Response
+
+#+BEGIN_EXAMPLE
+
+{
+"id": <Double>,
+"key": <String>,
+"filename": <String>,
+"contentType": <String>,
+"byteSize": <Double>,
+"checksum": <String>,
+"createdAt": <String>,
+"signedId": <String>,
+"directUpload": {
+"url": <String>
+}
+
+}
+#+END_EXAMPLE
+
+
+** Blog Instant Article
+
+*** BASE URL
+
+#+BEGIN_EXAMPLE
+https://partecipa.ilblogdellestelle.it
+#+END_EXAMPLE
+
+
+| Method | Route | Description |
+|---+---+-----|
+|GET|/wp-json/mobile_api/v1/ia_posts|Get the list of blogs|
+
+*** Headers
+#+BEGIN_EXAMPLE
+"offset": <String>,
+"per_page": <String>
+#+END_EXAMPLE
+*** Response
+
+#+BEGIN_EXAMPLE
+
+{
+"id": <Int>,
+"title": <String>,
+"image": <String>,
+"date": <DateTime>,
+"text": <String>,
+"summary": <String>,
+"url": <String>,
+"slug": <String>,
+"author": {
+"name": <String>,
+"avatar": <String>,
+},
+"category": {
+"name": <String>
+}
+}
+#+END_EXAMPLE
+
+** Blog Instant Article
+| Method | Route | Description |
+|---+---+-----|
+|GET|/wp-json/mobile_api/v1/ia_post|Get detail of a blog|
+
+*** Headers
+#+BEGIN_EXAMPLE
+"slug": <String>
+#+END_EXAMPLE
+*** Response
+
+#+BEGIN_EXAMPLE
+
+{
+"id": <Int>,
+"title": <String>,
+"image": <String>,
+"date": <DateTime>,
+"text": <String>,
+"summary": <String>,
+"url": <String>,
+"slug": <String>,
+"author": {
+"name": <String>,
+"avatar": <String>,
+},
+"category": {
+"name": <String>
+}
+}
+#+END_EXAMPLE
+
+** Poll
+
+The endpoint for Poll & Vote are same the difference is in the GraphQL queries.
+
+*** BASE URL
+
+#+BEGIN_EXAMPLE
+https://partecipa.ilblogdellestelle.it
+#+END_EXAMPLE
+
+| Route | Description |
+|---+---+-----|
+|/graphql| Used for voting |
+*** Get All Polls Query
+
+#+BEGIN_EXAMPLE
+String listPolls = '''
+query listPolls {
+polls(orderAttribute: show_starting_date, orderDirection: DESC) {
+id
+slug
+title
+status
+alreadyVoted
+showStartingDate
+voteStartingDate
+voteEndingDate
+announcementLink
+resultsLink
+alerts {
+message
+}
+options {
+id
+__typename
+...on EntityOption {
+entity {
+__typename
+}
+}
+}
+}
+}
+''';
+#+END_EXAMPLE
+
+
+*** Poll detail Query
+
+#+BEGIN_EXAMPLE
+String pollDetail = '''
+query pollDetail(\$pollId: ID!) {
+poll(id: \$pollId) {
+id
+slug
+title
+status
+description
+alreadyVoted
+showStartingDate
+voteStartingDate
+voteEndingDate
+announcementLink
+resultsLink
+optionType
+maxSelectableOptionsNumber
+options {
+id
+__typename
+...on TextOption {
+text
+}
+...on EntityOption {
+entity {
+__typename
+...on User {
+id
+slug
+fullName
+overseaseCity
+profile {
+age
+placeOfResidence {
+comuneName
+provinciaName
+}
+picture {
+originalUrl
+}
+}
+badges {
+code
+active
+name
+}
+}
+}
+}
+}
+}
+}
+''';
+
+#+END_EXAMPLE
+
+*** Poll answer submit query
+
+#+BEGIN_EXAMPLE
+
+mutation pollAnswerSubmit(pollId <String>, optionIds List<String>) {
+user {
+pollAnswerSubmit(pollId <String>, optionIds List<String>) {
+errors
+}
+}
+}
+
+#+END_EXAMPLE
+
+
+*** Response
+#+BEGIN_EXAMPLE
+returns boolean
+#+END_EXAMPLE
